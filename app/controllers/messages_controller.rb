@@ -1,4 +1,5 @@
 class MessagesController < ApplicationController
+  before_action :authorize_request
   def index
     u1, u2 = params[:user_id], params[:recipient_id]
     @messages = Message.where("(sender_id = ? AND recipient_id = ?) OR (sender_id = ? AND recipient_id = ?)", u1, u2, u2, u1).order(:created_at)
